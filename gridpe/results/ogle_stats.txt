@@ -1,0 +1,74 @@
+Per-class medians (IQR in brackets are not shown; see CSV)
+            N  cv_dt  tie_frac  gap_window_frac  v1_gap_weight  span_gap_weight
+type                                                                           
+Mira  465.500  2.685     0.057            0.046          0.382            0.381
+SRV   476.500  2.715     0.129            0.046          0.383            0.377
+OSARG 502.000  2.755     0.198            0.046          0.388            0.388
+
+── v1 ──
+      v1_H_p        v1_H_tw        v1_C_tw        v1_D_KL        v1_floor        v1_D_KL_z       
+        mean    std    mean    std    mean    std    mean    std     mean    std      mean    std
+type                                                                                             
+Mira  0.6674 0.1423  0.6599 0.0994  0.2502 0.0470  0.2621 0.1298   0.1571 0.0520    4.7489 3.1566
+SRV   0.7942 0.0938  0.7855 0.0688  0.1992 0.0394  0.1863 0.0609   0.1514 0.0270    2.6616 1.7010
+OSARG 0.9625 0.0261  0.9238 0.0383  0.0871 0.0332  0.1599 0.1301   0.2064 0.2451    0.5090 1.1671
+fraction of stars with permutation p < 0.05: Mira 0.82, SRV 0.66, OSARG 0.10
+v1_D_KL_z: Kruskal-Wallis H=62.77, p=2.34e-14
+    Mira  vs SRV  : U=  1799  r_rb=+0.44  p_Holm=1.56e-04
+    Mira  vs OSARG: U=  2209  r_rb=+0.77  p_Holm=1.17e-10
+    SRV   vs OSARG: U=  2166  r_rb=+0.73  p_Holm=5.53e-10
+v1_D_KL: Kruskal-Wallis H=38.96, p=3.47e-09
+    Mira  vs SRV  : U=  1749  r_rb=+0.40  p_Holm=5.89e-04
+    Mira  vs OSARG: U=  2044  r_rb=+0.64  p_Holm=1.35e-07
+    SRV   vs OSARG: U=  1867  r_rb=+0.49  p_Holm=4.27e-05
+
+── span ──
+      span_H_p        span_H_tw        span_C_tw        span_D_KL        span_floor        span_D_KL_z       
+          mean    std      mean    std      mean    std      mean    std       mean    std        mean    std
+type                                                                                                         
+Mira    0.6674 0.1423    0.7097 0.0840    0.2339 0.0472    0.1725 0.0903     0.0670 0.0213      7.6640 4.4544
+SRV     0.7942 0.0938    0.8177 0.0644    0.1748 0.0422    0.1105 0.0383     0.0639 0.0110      3.9089 2.3999
+OSARG   0.9625 0.0261    0.9507 0.0282    0.0605 0.0311    0.0811 0.0688     0.0834 0.0858      0.4869 1.2377
+fraction of stars with permutation p < 0.05: Mira 0.84, SRV 0.82, OSARG 0.14
+span_D_KL_z: Kruskal-Wallis H=80.09, p=4.07e-18
+    Mira  vs SRV  : U=  1912  r_rb=+0.53  p_Holm=5.11e-06
+    Mira  vs OSARG: U=  2349  r_rb=+0.88  p_Holm=1.10e-13
+    SRV   vs OSARG: U=  2237  r_rb=+0.79  p_Holm=2.08e-11
+span_D_KL: Kruskal-Wallis H=57.26, p=3.69e-13
+    Mira  vs SRV  : U=  1838  r_rb=+0.47  p_Holm=5.12e-05
+    Mira  vs OSARG: U=  2196  r_rb=+0.76  p_Holm=2.14e-10
+    SRV   vs OSARG: U=  2039  r_rb=+0.63  p_Holm=1.09e-07
+
+── span_drop ──
+      span_drop_H_p        span_drop_H_tw        span_drop_C_tw        span_drop_D_KL        span_drop_floor        span_drop_D_KL_z       
+               mean    std           mean    std           mean    std           mean    std            mean    std             mean    std
+type                                                                                                                                       
+Mira         0.6439 0.1457         0.6983 0.0875         0.2394 0.0473         0.1801 0.0945          0.0689 0.0222           7.9135 4.6556
+SRV          0.7659 0.0952         0.8022 0.0670         0.1870 0.0417         0.1240 0.0436          0.0710 0.0130           4.1533 2.7000
+OSARG        0.9569 0.0341         0.9456 0.0319         0.0665 0.0345         0.0982 0.0739          0.1001 0.0968           0.6649 1.3338
+fraction of stars with permutation p < 0.05: Mira 0.86, SRV 0.82, OSARG 0.20
+span_drop_D_KL_z: Kruskal-Wallis H=74.49, p=6.68e-17
+    Mira  vs SRV  : U=  1877  r_rb=+0.50  p_Holm=1.57e-05
+    Mira  vs OSARG: U=  2321  r_rb=+0.86  p_Holm=4.75e-13
+    SRV   vs OSARG: U=  2191  r_rb=+0.75  p_Holm=1.79e-10
+span_drop_D_KL: Kruskal-Wallis H=39.77, p=2.31e-09
+    Mira  vs SRV  : U=  1707  r_rb=+0.37  p_Holm=1.65e-03
+    Mira  vs OSARG: U=  2064  r_rb=+0.65  p_Holm=6.14e-08
+    SRV   vs OSARG: U=  1887  r_rb=+0.51  p_Holm=2.29e-05
+
+── span_gap ──
+      span_gap_H_p        span_gap_H_tw        span_gap_C_tw        span_gap_D_KL        span_gap_floor        span_gap_D_KL_z        
+              mean    std          mean    std          mean    std          mean    std           mean    std            mean     std
+type                                                                                                                                  
+Mira        0.6473 0.1575        0.5952 0.1461        0.2380 0.0619        0.0377 0.0373         0.0107 0.0059          8.3446 10.2758
+SRV         0.7835 0.1009        0.7518 0.0945        0.1983 0.0439        0.0251 0.0187         0.0097 0.0027          5.4763  5.5687
+OSARG       0.9604 0.0280        0.9586 0.0326        0.0492 0.0343        0.0147 0.0076         0.0110 0.0041          1.4416  2.3996
+fraction of stars with permutation p < 0.05: Mira 0.78, SRV 0.70, OSARG 0.34
+span_gap_D_KL_z: Kruskal-Wallis H=31.84, p=1.22e-07
+    Mira  vs SRV  : U=  1388  r_rb=+0.11  p_Holm=3.43e-01
+    Mira  vs OSARG: U=  1987  r_rb=+0.59  p_Holm=1.15e-06
+    SRV   vs OSARG: U=  1914  r_rb=+0.53  p_Holm=9.57e-06
+span_gap_D_KL: Kruskal-Wallis H=16.06, p=3.26e-04
+    Mira  vs SRV  : U=  1386  r_rb=+0.11  p_Holm=3.50e-01
+    Mira  vs OSARG: U=  1776  r_rb=+0.42  p_Holm=8.75e-04
+    SRV   vs OSARG: U=  1710  r_rb=+0.37  p_Holm=3.07e-03

@@ -1,0 +1,41 @@
+Grid PE of 150 OGLE-III stars (eps = 0.25 Delta, 8 offsets, per-star shuffle null)
+
+m = 3: median K | fraction of stars with z > 2 | median structure (x1e3)
+           K                 sig             structure               
+type    Mira  OSARG    SRV  Mira OSARG   SRV      Mira  OSARG     SRV
+delta                                                                
+2.0    309.0  356.0  333.5  0.90  0.56  0.98    299.88  20.70   90.27
+3.0    482.5  512.0  492.5  0.98  0.70  1.00    336.80  30.50  160.80
+5.0    747.0  754.5  753.0  1.00  0.68  1.00    387.45  19.97  213.92
+8.0    845.0  841.5  843.5  1.00  0.50  1.00    404.99   4.55  214.91
+13.0   755.0  755.5  744.5  1.00  0.42  0.98    373.34   1.98  169.02
+20.0   575.5  570.5  568.0  1.00  0.38  0.92    323.75   1.44   92.45
+30.0   397.5  397.5  394.0  1.00  0.38  0.84    256.61   2.13   28.08
+50.0   213.5  216.0  214.0  0.98  0.36  0.68    169.44   4.79   15.70
+
+m = 4: median K | fraction of stars with z > 2 | median structure (x1e3)
+           K                 sig             structure               
+type    Mira  OSARG    SRV  Mira OSARG   SRV      Mira  OSARG     SRV
+delta                                                                
+2.0    210.0  231.5  208.0  0.92  0.46  1.00    422.12  32.97  173.27
+3.0    325.0  351.5  329.5  1.00  0.80  1.00    483.48  52.84  263.09
+5.0    557.5  557.5  565.5  1.00  0.78  1.00    534.30  29.26  315.40
+8.0    696.5  696.5  705.0  1.00  0.60  1.00    532.04  14.14  303.19
+13.0   670.0  670.5  664.0  1.00  0.56  0.98    488.22   6.23  241.76
+20.0   508.0  505.0  499.0  1.00  0.50  0.96    429.05   5.70  155.80
+30.0   333.5  333.5  330.0  1.00  0.50  0.94    365.63   7.06   70.76
+50.0   150.0  152.0  150.0  1.00  0.32  0.92    256.32   8.37   51.83
+
+Finite-sample correction (Miller-Madow on K_eff): median K_eff/K and median H_corr - H
+  m = 3: 2 d: 0.37 / +0.0111, 3 d: 0.56 / +0.0048, 5 d: 0.59 / +0.0031, 8 d: 0.67 / +0.0023, 13 d: 0.79 / +0.0021, 20 d: 0.96 / +0.0023, 30 d: 1.07 / +0.0031, 50 d: 1.07 / +0.0057
+  m = 4: 2 d: 0.29 / +0.0320, 3 d: 0.58 / +0.0153, 5 d: 0.59 / +0.0099, 8 d: 0.64 / +0.0068, 13 d: 0.76 / +0.0056, 20 d: 0.90 / +0.0062, 30 d: 0.95 / +0.0086, 50 d: 0.95 / +0.0192
+
+Class differences in H (m = 3), Mann-Whitney two-sided, Holm-adjusted per scale:
+  Delta =    2 d: Mira-SRV p=2.5e-07   Mira-OSARG p=2.5e-12   SRV-OSARG p=1.7e-12
+  Delta =    3 d: Mira-SRV p=4.3e-07   Mira-OSARG p=1.9e-13   SRV-OSARG p=2.4e-14
+  Delta =    5 d: Mira-SRV p=1.8e-07   Mira-OSARG p=6.4e-15   SRV-OSARG p=9.4e-17
+  Delta =    8 d: Mira-SRV p=6.1e-09   Mira-OSARG p=1.3e-16   SRV-OSARG p=4.9e-17
+  Delta =   13 d: Mira-SRV p=9.0e-12   Mira-OSARG p=2.1e-17   SRV-OSARG p=2.7e-16
+  Delta =   20 d: Mira-SRV p=1.0e-13   Mira-OSARG p=2.1e-17   SRV-OSARG p=2.8e-13
+  Delta =   30 d: Mira-SRV p=1.6e-14   Mira-OSARG p=2.1e-17   SRV-OSARG p=1.5e-07
+  Delta =   50 d: Mira-SRV p=7.2e-12   Mira-OSARG p=2.8e-15   SRV-OSARG p=3.2e-04
