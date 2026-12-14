@@ -122,7 +122,7 @@ def plot(df):
     ax.set_xscale("log"); ax.set_yscale("log")
     ax.set_xticks([2, 5, 10, 20, 50]); ax.set_xticklabels(["2", "5", "10", "20", "50"]); ax.minorticks_off()
     ax.set_xlabel(r"scale $\Delta$ (d)")
-    ax.set_ylabel(r"complete grid windows $K$ (median, IQR)")
+    ax.set_ylabel(r"grid windows $K$ (median, IQR)")
     ax.legend(loc="lower left", fontsize=6)
     style.panel_label(ax, "a")
 
@@ -149,7 +149,7 @@ def plot(df):
         ax.scatter(r.delta / r.P1, r.H_corr, s=5, marker=mk, color=c, alpha=0.5, lw=0, label=t)
     ax.set_xscale("log")
     ax.set_xlabel(r"$\Delta / P_1$")
-    ax.set_ylabel(r"$H(\Delta)$, $m=3$, finite-sample corrected")
+    ax.set_ylabel(r"$H(\Delta)$, $m=3$, corrected")
     ax.legend(loc="lower right", fontsize=6, markerscale=1.8)
     style.panel_label(ax, "c")
     style.save(fig, "fig8_ogle_grid", ROOT / "figs")

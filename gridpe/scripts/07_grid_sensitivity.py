@@ -316,7 +316,7 @@ def plot(sim, obs):
     ax.plot(lim, lim, color=style.MUTED, lw=0.6, ls="--")
     ax.set_xlim(lim); ax.set_ylim(lim)
     rho = stats.spearmanr(q["first half"], q["second half"], nan_policy="omit").statistic
-    ax.set_title(rf"split halves, $\Delta=8$ d, Spearman {rho:.2f}", loc="left", fontsize=7)
+    ax.set_title(rf"halves, $\Delta=8$ d, $\rho_S$={rho:.2f}", loc="left", fontsize=7)
     ax.set_xlabel("H, first half"); ax.set_ylabel("H, second half")
     style.panel_label(ax, "b")
     ax = axes[2]
@@ -327,7 +327,7 @@ def plot(sim, obs):
         ax.errorbar(r.H, r.H_pert_mean, yerr=r.H_pert_sd, fmt=mk, color=c, ms=2.5, lw=0.6, capsize=0)
     ax.plot(lim, lim, color=style.MUTED, lw=0.6, ls="--")
     ax.set_xlim(lim); ax.set_ylim(lim)
-    ax.set_title(r"photometric errors added, $\Delta=8$ d", loc="left", fontsize=7)
+    ax.set_title(r"+ phot. errors, $\Delta=8$ d", loc="left", fontsize=7)
     ax.set_xlabel("H, data"); ax.set_ylabel("H, perturbed (mean, sd)")
     style.panel_label(ax, "c")
     style.save(fig, "fig10_grid_sensitivity_ogle", FIGS)

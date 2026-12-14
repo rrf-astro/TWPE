@@ -183,6 +183,40 @@ report Δ/P.
 3. **D_KL.** Report z (or p) against the permutation null, not raw D_KL.
 4. **w2.** Drop it, or regularize it (e.g. floor Δt at a fraction of ⟨Δt⟩).
 
+## 5. Validation on the real cadences (`08_grid_validation_cadence.py`, Fig. S6)
+
+Each of the 150 OGLE cadences lends its timestamps to a known signal (Lorenz x, OU with τ_c = 10 and 40 d,
+sinusoid + OU with P = 100 and 300 d); grid PE (ε = 0.25Δ, 8 offsets, Δ = 8–50 d, m = 3 and 4, 5 noise
+realisations per star) is compared with H\*(Δ) from a regular series of the same signal. Mean corrected error
+(×10⁻³, m = 3, signal-independent sampling): Lorenz −2 to −9 (largest at Δ = 50 d); OU and P = 300 d −1 to −4.4
+for Δ ≤ 30 d; m = 4 Lorenz at Δ = 50 d about −30 (median K ≈ 150). With a soft detection limit the error is
+−0.01 to −0.03 at m = 3 and about −0.10 for Lorenz at m = 4, Δ = 50 d.
+
+Reproducibility notes:
+* Seeds are fixed (an earlier version seeded with Python's `hash()` of a string, which changes between runs; the
+  script now uses a fixed index per signal), and the shuffle calibration uses 20 shuffles (`N_CAL = 20`).
+* The Lorenz trajectory (DOP853, `rtol = atol = 1e-9`) is chaotic, so results depend on the SciPy version; the
+  pinned versions are in `requirements.txt`. A rerun with SciPy 1.13.1 / NumPy 1.26.4 agrees with the shipped CSV to a median
+  of 0.7×10⁻³ in the aggregates, but differs more for the Lorenz and P = 100 d signals.
+* For P = 100 d at Δ = P/2 = 50 d (Nyquist) the sign of the error depends on the realisation of the reference series
+  (H\* there is 0.83 in one run and 0.91 in another): do not interpret that point.
+* Runtime: a few hours on one core.
+
+## Figure numbers in the paper
+
+Figure references in sections 1–4 above and the list under "Figures" below use the script numbering; the paper numbers its figures differently.
+
+| file | paper | file | paper |
+|---|---|---|---|
+| `fig1_cadence_bias` | Fig. 1 | `figS1_cadence_bias_w2` | Fig. S1 |
+| `fig2_dkl_null` | Fig. 2 | `fig3_ogle_injection` | Fig. S2 |
+| `fig6_grid_pe` | Fig. 3 | `figS2_ogle_diagnostics` | Fig. S3 |
+| `fig7_grid_pe_ou` | Fig. 4 | `fig5_sensitivity` | Fig. S4 |
+| `fig9_grid_sensitivity_sim` | Fig. 5 | `figS3_benchmark` | Fig. S5 |
+| `fig4_ogle_application` | Fig. 6 | `figS6_grid_validation` | Fig. S6 |
+| `fig8_ogle_grid` | Fig. 7 | `fig11_rednoise_null` | Fig. 8 |
+| `fig10_grid_sensitivity_ogle` | Fig. 9 | `fig7_grid_pe_tradeoff` | not in the paper |
+
 ## Figures
 
 | file | content |
@@ -201,3 +235,4 @@ report Δ/P.
 | `figS1_cadence_bias_w2` | Fig. 1 including w2 |
 | `figS2_ogle_diagnostics` | ties, weight share of gap windows, raw D_KL vs floor |
 | `figS3_benchmark` | v1 vs v2 runtime |
+| `figS6_grid_validation` | grid PE on the real OGLE cadences against H\*(Δ) (script 08): error, K, detection limit, P = 100 d |
