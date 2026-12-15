@@ -1,7 +1,7 @@
 # Permutation entropy at a fixed time scale for irregularly sampled series (TWPE and grid PE)
 
 **Authors:** R. R. Ferreira, D. Sierra-Porta, A. M. S. Borin
-**Paper:** *Permutation entropy at a fixed time scale for unevenly sampled time series, with an application to OGLE-III long-period variables* (in preparation, Phys. Rev. E)
+**Paper:** *Permutation entropy at a fixed time scale for unevenly sampled time series: an application to OGLE-III long-period variables* (in preparation, Phys. Rev. E)
 
 ## What is here
 - `gridpe/` — **main package of the paper.** Grid PE (a fixed-scale PE estimator for irregular series), a finite-sample correction, a shuffle null and an OU + photometric-noise red-noise null, with unit tests and scripts that regenerate every number and figure (`gridpe/run_all.sh`). See `gridpe/README.md`.
