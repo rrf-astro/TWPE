@@ -268,13 +268,13 @@ def plot(sim, obs):
         for e, k in kk.items():
             ax.text(e, 1.02, f"K={k:.0f}", transform=ax.get_xaxis_transform(), ha="center", fontsize=5.5,
                     color=style.MUTED)
-        ax.set_xticks(SIM_EPS)
+        ax.set_xticks(SIM_EPS); ax.set_xticklabels(["0.05", ".1", ".25", ".4"])
         ax.set_xlabel(r"tolerance $\varepsilon/\Delta$")
         ax.set_title(rf"$\Delta={d:g}\langle\Delta t\rangle$, CV = {cv:g}, N = 20000", loc="left",
-                     fontsize=7, pad=11)
+                     fontsize=8.5, pad=11)
         style.panel_label(ax, lab, y=1.07)
     axes[0].set_ylabel(r"$\langle H\rangle - H^*(\Delta)$  ($\times10^{-3}$)")
-    axes[1].legend(loc="lower right", fontsize=6, title="open: K < 5 m!", title_fontsize=6)
+    axes[1].legend(loc="lower right", fontsize=7.5, title="open: K < 5 m!", title_fontsize=7.5)
     ax = axes[2]
     for proc in procs:
         c, mk, ls = style.PROC[proc]
@@ -283,9 +283,9 @@ def plot(sim, obs):
         ax.plot(q.n_off, q.sd * 1e3, color=c, marker=mk, ls=ls, ms=3.5)
     ax.set_xscale("log", base=2)
     ax.set_xticks(SIM_OFF); ax.set_xticklabels([str(n) for n in SIM_OFF]); ax.minorticks_off()
-    ax.set_xlabel("number of grid offsets")
-    ax.set_ylabel(r"sd of the estimate  ($\times10^{-3}$)")
-    ax.set_title(r"$\Delta=2\langle\Delta t\rangle$, CV = 3, N = 2000", loc="left", fontsize=7)
+    ax.set_xlabel("grid offsets")
+    ax.set_ylabel(r"sd  ($\times10^{-3}$)")
+    ax.set_title(r"$\Delta=2\langle\Delta t\rangle$, CV = 3, N = 2000", loc="left", fontsize=8.5)
     style.panel_label(ax, "c")
     style.save(fig, "fig9_grid_sensitivity_sim", FIGS)
 
@@ -304,7 +304,7 @@ def plot(sim, obs):
         ax.hlines(y + dy, lo, hi, color=c, lw=1)
     ax.set_yticks(y); ax.set_yticklabels(names); ax.grid(axis="y", visible=False)
     ax.set_xlabel(r"$H(\Delta=8$ d) (median, IQR)")
-    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, fontsize=6)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, fontsize=7.5)
     style.panel_label(ax, "a")
     ax = axes[1]
     q = s5[s5.delta == 8.0]
@@ -314,9 +314,9 @@ def plot(sim, obs):
         ax.scatter(r["first half"], r["second half"], marker=mk, s=9, color=c, label=t)
     lim = [0.3, 1.02]
     ax.plot(lim, lim, color=style.MUTED, lw=0.6, ls="--")
-    ax.set_xlim(lim); ax.set_ylim(lim)
+    ax.set_xlim(lim); ax.set_ylim(lim); ax.set_xticks([0.4, 0.6, 0.8, 1.0]); ax.set_yticks([0.4, 0.6, 0.8, 1.0])
     rho = stats.spearmanr(q["first half"], q["second half"], nan_policy="omit").statistic
-    ax.set_title(rf"halves, $\Delta=8$ d, $\rho_S$={rho:.2f}", loc="left", fontsize=7)
+    ax.set_title(rf"halves, $\Delta=8$ d, $\rho_S$={rho:.2f}", loc="left", fontsize=8.5)
     ax.set_xlabel("H, first half"); ax.set_ylabel("H, second half")
     style.panel_label(ax, "b")
     ax = axes[2]
@@ -326,9 +326,9 @@ def plot(sim, obs):
         r = q[q.type == t]
         ax.errorbar(r.H, r.H_pert_mean, yerr=r.H_pert_sd, fmt=mk, color=c, ms=2.5, lw=0.6, capsize=0)
     ax.plot(lim, lim, color=style.MUTED, lw=0.6, ls="--")
-    ax.set_xlim(lim); ax.set_ylim(lim)
-    ax.set_title(r"+ phot. errors, $\Delta=8$ d", loc="left", fontsize=7)
-    ax.set_xlabel("H, data"); ax.set_ylabel("H, perturbed (mean, sd)")
+    ax.set_xlim(lim); ax.set_ylim(lim); ax.set_xticks([0.4, 0.6, 0.8, 1.0]); ax.set_yticks([0.4, 0.6, 0.8, 1.0])
+    ax.set_title(r"+ phot. errors, $\Delta=8$ d", loc="left", fontsize=8.5)
+    ax.set_xlabel("H, data"); ax.set_ylabel("H, perturbed")
     style.panel_label(ax, "c")
     style.save(fig, "fig10_grid_sensitivity_ogle", FIGS)
 
@@ -339,10 +339,10 @@ def plot(sim, obs):
     zz = np.linspace(-5, 5, 200)
     a.plot(zz, stats.norm.pdf(zz), color=style.INK, lw=1, label="N(0, 1)")
     a.axvline(2, color=style.MUTED, lw=0.6, ls="--")
-    a.set_title(f"synthetic OU on real cadences: P(z > 2) = {(z > 2).mean():.3f}", loc="left", fontsize=7)
-    a.set_xlabel(r"$z$ against the fitted red-noise null (all $\Delta$)")
+    a.set_title(f"synthetic OU: P(z>2) = {(z > 2).mean():.3f}", loc="left", fontsize=8.5)
+    a.set_xlabel(r"$z$ (red-noise null)")
     a.set_ylabel("density")
-    a.legend(loc="upper left", fontsize=6)
+    a.legend(loc="upper left", fontsize=7.5)
     style.panel_label(a, "a")
     for t in TYPES:
         c, mk = style.CLS[t]
@@ -351,7 +351,7 @@ def plot(sim, obs):
         b.plot(D_RED, g.z_red.apply(lambda v: (v > 2).mean()) * 100, color=c, marker=mk, ls="-", ms=3.5, label=t)
     fpr = (z > 2).mean() * 100
     b.axhline(fpr, color=style.MUTED, lw=0.8, ls="--")
-    b.text(1.9, fpr + 1.5, f"false-positive rate {fpr:.1f}%", fontsize=6, color=style.MUTED, ha="left")
+    b.text(49, fpr + 1.5, f"false-positive rate {fpr:.1f}%", fontsize=7.5, color=style.MUTED, ha="right")
     b.plot([], [], color=style.MUTED, ls=":", label="shuffle null")
     b.plot([], [], color=style.MUTED, ls="-", label="red-noise null")
     b.set_xscale("log")
@@ -359,7 +359,7 @@ def plot(sim, obs):
     b.set_ylim(0, 103)
     b.set_xlabel(r"scale $\Delta$ (d)")
     b.set_ylabel(r"stars with $z>2$ (%)")
-    b.legend(loc="lower center", bbox_to_anchor=(0.55, 1.0), ncol=3, fontsize=6, handlelength=1.8, columnspacing=0.8)
+    b.legend(loc="lower center", bbox_to_anchor=(0.6, 1.02), ncol=3, fontsize=7.5, handlelength=1.6, columnspacing=0.6, handletextpad=0.4)
     style.panel_label(b, "b")
     style.save(fig, "fig11_rednoise_null", FIGS)
 

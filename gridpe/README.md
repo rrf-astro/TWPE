@@ -183,7 +183,7 @@ report Δ/P.
 3. **D_KL.** Report z (or p) against the permutation null, not raw D_KL.
 4. **w2.** Drop it, or regularize it (e.g. floor Δt at a fraction of ⟨Δt⟩).
 
-## 5. Validation on the real cadences (`08_grid_validation_cadence.py`, Fig. S6)
+## 5. Validation on the real cadences (`08_grid_validation_cadence.py`, Fig. S5 of the paper)
 
 Each of the 150 OGLE cadences lends its timestamps to a known signal (Lorenz x, OU with τ_c = 10 and 40 d,
 sinusoid + OU with P = 100 and 300 d); grid PE (ε = 0.25Δ, 8 offsets, Δ = 8–50 d, m = 3 and 4, 5 noise
@@ -212,8 +212,8 @@ Figure references in sections 1–4 above and the list under "Figures" below use
 | `fig2_dkl_null` | Fig. 2 | `fig3_ogle_injection` | Fig. S2 |
 | `fig6_grid_pe` | Fig. 3 | `figS2_ogle_diagnostics` | Fig. S3 |
 | `fig7_grid_pe_ou` | Fig. 4 | `fig5_sensitivity` | Fig. S4 |
-| `fig9_grid_sensitivity_sim` | Fig. 5 | `figS3_benchmark` | Fig. S5 |
-| `fig4_ogle_application` | Fig. 6 | `figS6_grid_validation` | Fig. S6 |
+| `fig9_grid_sensitivity_sim` | Fig. 5 | `figS6_grid_validation` | Fig. S5 |
+| `fig4_ogle_application` | Fig. 6 | `figS3_benchmark` | Fig. S6 |
 | `fig8_ogle_grid` | Fig. 7 | `fig11_rednoise_null` | Fig. 8 |
 | `fig10_grid_sensitivity_ogle` | Fig. 9 | `fig7_grid_pe_tradeoff` | not in the paper |
 

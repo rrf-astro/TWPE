@@ -65,8 +65,8 @@ def plot(df):
     r = df.pivot_table(index=["m", "N"], columns="version", values="seconds").dropna()
     sp = (r.v1 / r.v2)
     ax.set_title(f"speed-up at N=1e5: {sp.xs(4).iloc[-1]:.0f}x (m=4), {sp.xs(6).iloc[-1]:.0f}x (m=6)",
-                 loc="left", fontsize=7)
-    ax.legend(loc="lower right", fontsize=6)
+                 loc="left", fontsize=8.5)
+    ax.legend(loc="lower right", fontsize=7.5)
     style.save(fig, "figS3_benchmark", ROOT / "figs")
     print(r.assign(speedup=sp).to_string(float_format=lambda v: f"{v:.3g}"))
 

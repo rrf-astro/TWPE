@@ -101,12 +101,12 @@ def plot(df):
                 y, e = q[col].to_numpy() * 1e3, q[col + "_sd"].to_numpy() * 1e3
                 ax.fill_between(q.cv, y - e, y + e, color=c, alpha=0.13, lw=0)
                 ax.plot(q.cv, y, color=c, ls=ls, marker=mk, ms=3, label=label)
-            ax.set_title(P.PROCESSES[proc][1], loc="left", fontsize=7, color=style.INK)
+            ax.set_title(P.PROCESSES[proc][1], loc="left", fontsize=8.5, color=style.INK)
             ax.set_xlim(0, 3.1)
             ax.set_xticks([0, 1, 2, 3])
             style.panel_label(ax, lab)
-            ax.text(OGLE_CV[0] + 0.05, 0.03, "OGLE-III", transform=ax.get_xaxis_transform(),
-                    fontsize=6, color=style.MUTED)
+            ax.text(OGLE_CV[0] + 0.03, 0.03, "OGLE", transform=ax.get_xaxis_transform(),
+                    fontsize=7.5, color=style.MUTED)
         axes[0].set_ylabel(r"$\langle H\rangle - H_p^{\rm uniform}$  ($\times10^{-3}$)")
         fig.supxlabel(r"cadence irregularity $\sigma_{\Delta t}/\langle\Delta t\rangle$  (Gamma intervals, $N=2000$, $m=4$)",
                       fontsize=8)
@@ -128,10 +128,9 @@ def plot(df):
     a.set_yscale("log")
     a.set_xlabel(r"$\sigma_{\Delta t}/\langle\Delta t\rangle$")
     a.set_ylabel(r"$D_{\rm KL}\;(\times10^{-3})$")
-    a.set_title("v1 design: values on an index grid, timestamps attached afterwards",
-                loc="left", fontsize=7)
-    a.text(0.98, 0.42, "no free parameters;\nthe three S=24 processes coincide",
-           transform=a.transAxes, ha="right", fontsize=6, color=style.MUTED)
+    a.set_title("v1 design (index grid)", loc="left", fontsize=8.5)
+    a.text(0.03, 0.97, "no free parameters;\nS=24 curves coincide",
+           transform=a.transAxes, ha="left", va="top", fontsize=7.5, color=style.MUTED)
     a.legend(loc="lower right")
     style.panel_label(a, "a")
     b.axhspan(-2, 2, color="#f2f2f2", lw=0, zorder=0)
@@ -142,9 +141,9 @@ def plot(df):
     b.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:g}"))
     b.yaxis.set_minor_locator(plt.NullLocator())
     b.set_xlabel(r"$\sigma_{\Delta t}/\langle\Delta t\rangle$")
-    b.set_ylabel(r"$z$ of $D_{\rm KL}$ vs weight-permutation null")
-    b.set_title(r"process observed at the timestamps (TWPE $w_1$, span)", loc="left", fontsize=7)
-    b.text(3.0, -1.6, r"$|z|<2$: indistinguishable from noise", ha="right", fontsize=6,
+    b.set_ylabel(r"$z$ of $D_{\rm KL}$")
+    b.set_title(r"physical sampling (span)", loc="left", fontsize=8.5)
+    b.text(3.0, -1.6, r"$|z|<2$: indistinguishable from noise", ha="right", fontsize=7.5,
            color=style.MUTED)
     b.legend(loc="center right", bbox_to_anchor=(1.0, 0.62))
     style.panel_label(b, "b")

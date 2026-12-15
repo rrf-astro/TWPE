@@ -145,7 +145,7 @@ def plot(df):
     ax.set_ylim(0, 0.42)
     ax.set_xlabel(r"normalized entropy $H$")
     ax.set_ylabel(r"statistical complexity $C$")
-    ax.set_title(r"open: $H_p$; filled: TWPE $w_1$ (span)", loc="left", fontsize=7)
+    ax.set_title(r"open $H_p$, filled TWPE", loc="left", fontsize=8.5)
     style.panel_label(ax, "a")
 
     # (b) z of D_KL by class, v1 vs span
@@ -164,12 +164,12 @@ def plot(df):
     ax.set_yticks([-2, 0, 2, 5, 10, 20, 50])
     ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:g}"))
     ax.yaxis.set_minor_locator(plt.NullLocator())
-    ax.set_ylabel(r"$z$ of $D_{\rm KL}$ vs weight-permutation null")
+    ax.set_ylabel(r"$z$ of $D_{\rm KL}$")
     ax.grid(axis="x", visible=False)
-    ax.legend(handles=[Line2D([], [], marker="o", ls="none", mfc="white", mec=style.MUTED, label="first interval (v1)"),
-                       Line2D([], [], marker="o", ls="none", color=style.MUTED, label="window span"),
+    ax.legend(handles=[Line2D([], [], marker="o", ls="none", mfc="white", mec=style.MUTED, label="first"),
+                       Line2D([], [], marker="o", ls="none", color=style.MUTED, label="span"),
                        Line2D([], [], color=style.INK, lw=1.4, label="median")],
-              loc="lower center", bbox_to_anchor=(0.56, 0.99), ncol=3, fontsize=6,
+              loc="lower center", bbox_to_anchor=(0.5, 0.99), ncol=3, fontsize=7.5,
               handletextpad=0.3, columnspacing=0.8, handlelength=1.4)
     style.panel_label(ax, "b")
 
@@ -188,10 +188,10 @@ def plot(df):
     ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:g}"))
     ax.yaxis.set_minor_locator(plt.NullLocator())
     ax.set_xlabel(r"catalogue period $P_1$ (d)")
-    ax.text(365.25 * 1.06, 0.97, "1 yr", transform=ax.get_xaxis_transform(), fontsize=6,
+    ax.text(365.25 * 1.06, 0.97, "1 yr", transform=ax.get_xaxis_transform(), fontsize=7.5,
             color=style.MUTED, va="top")
-    ax.legend(loc="upper left", fontsize=6, handletextpad=0.2)
-    ax.set_title(r"$z$ (span) against period", loc="left", fontsize=7)
+    ax.legend(loc="upper left", fontsize=7.5, handletextpad=0.2)
+    ax.set_title(r"$z$ (span) against period", loc="left", fontsize=8.5)
     style.panel_label(ax, "c")
     style.save(fig, "fig4_ogle_application", ROOT / "figs")
 
@@ -205,8 +205,8 @@ def plot(df):
         ax.plot([i - 0.25, i + 0.25], [np.median(v)] * 2, color=style.INK, lw=1.4)
     ax.set_xticks(range(3), TYPES)
     ax.grid(axis="x", visible=False)
-    ax.set_ylabel("windows with tied magnitudes (%)")
-    ax.set_title("ties (0.001 mag photometry)", loc="left", fontsize=7)
+    ax.set_ylabel("tied windows (%)")
+    ax.set_title("ties (0.001 mag)", loc="left", fontsize=8.5)
     style.panel_label(ax, "a")
 
     ax = axes[1]
@@ -218,13 +218,13 @@ def plot(df):
                    edgecolor=c, lw=0.6)
     xx = np.linspace(0, df.gap_window_frac.max() * 100 * 1.05, 2)
     ax.plot(xx, xx, color=style.MUTED, lw=0.6, ls="--")
-    ax.text(xx[1], xx[1] * 1.1, "share = count", fontsize=6, color=style.MUTED, ha="right", va="bottom")
-    ax.set_xlabel("windows straddling a gap > 60 d (%)")
-    ax.set_ylabel(r"their share of the $w_1$ weight (%)")
-    ax.legend(handles=[Line2D([], [], marker="o", ls="none", color=style.MUTED, label="first interval (v1)"),
-                       Line2D([], [], marker="o", ls="none", mfc="white", mec=style.MUTED, label="window span")],
-              loc="center right", fontsize=6)
-    ax.set_title("seasonal gaps dominate the weights", loc="left", fontsize=7)
+    ax.text(xx[1], xx[1] * 1.1, "share = count", fontsize=7.5, color=style.MUTED, ha="right", va="bottom")
+    ax.set_xlabel("gap windows (%)")
+    ax.set_ylabel(r"share of $w_1$ weight (%)")
+    ax.legend(handles=[Line2D([], [], marker="o", ls="none", color=style.MUTED, label="first"),
+                       Line2D([], [], marker="o", ls="none", mfc="white", mec=style.MUTED, label="span")],
+              loc="center right", fontsize=7.5)
+    ax.set_title("weight of gap windows", loc="left", fontsize=8.5)
     style.panel_label(ax, "b")
 
     ax = axes[2]
@@ -239,10 +239,10 @@ def plot(df):
         axis.set_major_locator(plt.LogLocator(subs=(1, 2, 5)))
         axis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:g}"))
         axis.set_minor_locator(plt.NullLocator())
-    ax.set_xlabel(r"noise floor $CV_w^2(S-1)/2K$  ($\times10^{-3}$)")
-    ax.set_ylabel(r"observed $D_{\rm KL}$  ($\times10^{-3}$)")
-    ax.legend(loc="lower right", fontsize=6, handletextpad=0.2)
-    ax.set_title("raw $D_{KL}$ vs its noise floor (span)", loc="left", fontsize=7)
+    ax.set_xlabel(r"noise floor ($\times10^{-3}$)")
+    ax.set_ylabel(r"$D_{\rm KL}$ ($\times10^{-3}$)")
+    ax.legend(loc="lower right", fontsize=7.5, handletextpad=0.2)
+    ax.set_title("raw $D_{KL}$ vs floor", loc="left", fontsize=8.5)
     style.panel_label(ax, "c")
     style.save(fig, "figS2_ogle_diagnostics", ROOT / "figs")
 

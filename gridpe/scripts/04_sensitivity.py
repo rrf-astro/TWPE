@@ -61,15 +61,15 @@ def plot(df):
         ax.set_xticks(MS)
         ax.set_xlim(2.7, 6.3)
         ax.set_ylim(0.3, 1.0)
-        ax.set_xlabel("embedding dimension $m$")
-        ax.set_title(t, loc="left", fontsize=7)
+        ax.set_xlabel("dimension $m$")
+        ax.set_title(t, loc="left", fontsize=8.5)
         style.panel_label(ax, lab)
         if t == "Mira":
-            ax.set_ylabel("normalized entropy (median, IQR)")
+            ax.set_ylabel("entropy (med., IQR)")
         if t == "OSARG":
             ax.text(5.4, 0.33, f"$K<5\\,m!$\n$K/m!\\approx${kmin[5]:.1f}, {kmin[6]:.1f}",
-                    ha="center", fontsize=6, color=style.MUTED)
-    axes[0].legend(loc="lower left", fontsize=6)
+                    ha="center", fontsize=7.5, color=style.MUTED)
+    axes[0].legend(loc="lower left", fontsize=7.5)
 
     ax = axes[3]
     q = df[df.m == 4]
@@ -83,8 +83,8 @@ def plot(df):
     ax.set_xlim(lim); ax.set_ylim(lim)
     ax.set_xlabel(r"TWPE $w_1$ ($m=4$)")
     ax.set_ylabel(r"TWPE $w_2$ ($m=4$)")
-    ax.legend(loc="upper left", fontsize=6, handletextpad=0.1, borderaxespad=0.1, labelspacing=0.3)
-    ax.set_title("weight function (Pearson r)", loc="left", fontsize=7)
+    ax.legend(loc="lower right", fontsize=7.5, handletextpad=0.1, borderaxespad=0.1, labelspacing=0.3)
+    ax.set_title("$w_1$ vs $w_2$ (r)", loc="left", fontsize=8.5)
     style.panel_label(ax, "d")
     style.save(fig, "fig5_sensitivity", ROOT / "figs")
     print(df.groupby(["type", "m"])[["H_p", "H_w1", "H_w2", "K_over_mfact"]].median()

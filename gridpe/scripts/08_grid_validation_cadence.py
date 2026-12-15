@@ -234,14 +234,14 @@ def plot(df, lags, curve):
                             ls=ls, ms=3.2, lw=1.0, capsize=1.3, mfc=COL[sig] if mf else "white")
         ax.set_xscale("log"); ax.set_xticks(DELTAS); ax.set_xticklabels([str(d) for d in DELTAS])
         ax.minorticks_off()
-        ax.set_title(f"corrected grid PE, $m={m}$", loc="left", fontsize=7)
+        ax.set_title(f"corrected grid PE, $m={m}$", loc="left", fontsize=8.5)
         ax.set_xlabel(r"target scale $\Delta$ (d)")
         ax.set_ylabel(r"$\langle H_c\rangle - H^*(\Delta)$  ($\times10^{-3}$)")
         style.panel_label(ax, lab)
     h = [plt.Line2D([], [], color=COL[s_], marker=MRK[s_], ls="-", ms=3.5) for s_ in show]
     h += [plt.Line2D([], [], color=style.MUTED, ls="-"),
           plt.Line2D([], [], color=style.MUTED, ls="--")]
-    axa3.legend(h, show + ["full (signal-indep.)", "detlim (signal-dep.)"], fontsize=6, ncol=2, loc="best")
+    axa3.legend(h, show + ["full (signal-indep.)", "detlim (signal-dep.)"], fontsize=7.5, ncol=2, loc="best")
 
     # (c) fixed-scale targets H*(Delta)
     for sig in show:
@@ -252,8 +252,8 @@ def plot(df, lags, curve):
     axb.minorticks_off()
     axb.set_xlabel(r"target scale $\Delta$ (d)")
     axb.set_ylabel(r"$H^*(\Delta)$  ($m=3$)")
-    axb.set_title("fixed-scale target", loc="left", fontsize=7)
-    axb.legend(fontsize=6, loc="best")
+    axb.set_title("fixed-scale target", loc="left", fontsize=8.5)
+    axb.legend(fontsize=7.5, loc="best")
     style.panel_label(axb, "c")
 
     # (d) complete-window retention vs Delta under detlim severities (Lorenz, m=3)
@@ -269,8 +269,8 @@ def plot(df, lags, curve):
     axc.minorticks_off(); axc.set_ylim(0, None)
     axc.set_xlabel(r"target scale $\Delta$ (d)")
     axc.set_ylabel("complete windows kept (% of full)")
-    axc.set_title("Lorenz, detlim retention", loc="left", fontsize=7)
-    axc.legend(fontsize=6, loc="best")
+    axc.set_title("Lorenz, detlim retention", loc="left", fontsize=8.5)
+    axc.legend(fontsize=7.5, loc="best")
     style.panel_label(axc, "d")
 
     style.save(fig, "figS6_grid_validation", ROOT / "figs")

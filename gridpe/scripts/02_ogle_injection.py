@@ -85,7 +85,7 @@ def plot(df):
         ax.axvline(365.25, color=style.MUTED, lw=0.6, ls=":")
         ax.set_xscale("log")
         ax.set_xlim(PERIODS[0] / 1.15, PERIODS[-1] * 1.15)
-        ax.set_xlabel("injected period / timescale $P$ (d)")
+        ax.set_xlabel("injected $P$ (d)")
 
     for ax, fam, lab in ((axes[0], "periodic", "a"), (axes[1], "aperiodic", "b")):
         season(ax)
@@ -96,13 +96,13 @@ def plot(df):
             ax.fill_between(med.P[sel], q1[col][sel], q3[col][sel], color=c, alpha=0.13, lw=0)
             ax.plot(med.P[sel], med[col][sel], color=c, marker=mk, ls=ls, ms=3, label=label)
         ax.set_title({"periodic": "sinusoid + red noise", "aperiodic": "red noise only (control)"}[fam],
-                     loc="left", fontsize=7)
+                     loc="left", fontsize=8.5)
         style.panel_label(ax, lab)
-    axes[0].set_ylabel(r"$H - H_p^{\rm uniform}$  (median, IQR)")
+    axes[0].set_ylabel(r"$H - H_p^{\rm uniform}$")
     axes[0].text(365.25 * 1.06, 0.97, "1 yr", transform=axes[0].get_xaxis_transform(),
-                 fontsize=6, color=style.MUTED, va="top")
+                 fontsize=7.5, color=style.MUTED, va="top")
     axes[0].text(np.percentile(p1, 10) * 1.04, 0.03, "Mira $P_1$\n(10-90%)",
-                 transform=axes[0].get_xaxis_transform(), fontsize=6, color=style.MUTED)
+                 transform=axes[0].get_xaxis_transform(), fontsize=7.5, color=style.MUTED)
     ymin = min(a.get_ylim()[0] for a in axes[:2]); ymax = max(a.get_ylim()[1] for a in axes[:2])
     for a in axes[:2]:
         a.set_ylim(ymin, ymax)
@@ -125,9 +125,9 @@ def plot(df):
     ax.set_yticks([-2, 0, 2, 5, 10, 20, 50])
     ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:g}"))
     ax.yaxis.set_minor_locator(plt.NullLocator())
-    ax.set_ylabel(r"$z$ of $D_{\rm KL}$ (median)")
-    ax.set_title(r"$D_{\rm KL}$ against the weight-permutation null", loc="left", fontsize=7)
-    ax.legend(loc="upper right", fontsize=6)
+    ax.set_ylabel(r"median $z$")
+    ax.set_title(r"$D_{\rm KL}$ vs null", loc="left", fontsize=8.5)
+    ax.legend(loc="upper right", fontsize=7.5)
     style.panel_label(ax, "c")
     style.save(fig, "fig3_ogle_injection", ROOT / "figs")
 

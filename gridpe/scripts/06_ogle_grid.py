@@ -118,12 +118,12 @@ def plot(df):
         ax.plot(DELTAS, g.median(), color=c, marker=mk, ms=3.5, label=t)
         ax.fill_between(DELTAS, g.quantile(0.25), g.quantile(0.75), color=c, alpha=0.13, lw=0)
     ax.axhline(5 * 6, color=style.MUTED, lw=0.6, ls="--")
-    ax.text(48, 5 * 6 * 1.1, r"$K = 5\,m!$", fontsize=6, color=style.MUTED, ha="right")
+    ax.text(48, 5 * 6 * 1.1, r"$K = 5\,m!$", fontsize=7.5, color=style.MUTED, ha="right")
     ax.set_xscale("log"); ax.set_yscale("log")
     ax.set_xticks([2, 5, 10, 20, 50]); ax.set_xticklabels(["2", "5", "10", "20", "50"]); ax.minorticks_off()
     ax.set_xlabel(r"scale $\Delta$ (d)")
-    ax.set_ylabel(r"grid windows $K$ (median, IQR)")
-    ax.legend(loc="lower left", fontsize=6)
+    ax.set_ylabel(r"windows $K$ (med., IQR)")
+    ax.legend(loc="lower left", fontsize=7.5)
     style.panel_label(ax, "a")
 
     ax = axes[1]
@@ -137,9 +137,9 @@ def plot(df):
     ax.set_xscale("log")
     ax.set_xticks([2, 5, 10, 20, 50]); ax.set_xticklabels(["2", "5", "10", "20", "50"]); ax.minorticks_off()
     ax.set_xlabel(r"scale $\Delta$ (d)")
-    ax.set_ylabel(r"$H(\Delta)$, $m=3$ (median, IQR)")
+    ax.set_ylabel(r"$H(\Delta)$, $m=3$ (med., IQR)")
     ax.set_ylim(0.42, 1.02)
-    ax.legend(loc="lower left", fontsize=6)
+    ax.legend(loc="lower left", fontsize=7.5)
     style.panel_label(ax, "b")
 
     ax = axes[2]
@@ -149,8 +149,8 @@ def plot(df):
         ax.scatter(r.delta / r.P1, r.H_corr, s=5, marker=mk, color=c, alpha=0.5, lw=0, label=t)
     ax.set_xscale("log")
     ax.set_xlabel(r"$\Delta / P_1$")
-    ax.set_ylabel(r"$H(\Delta)$, $m=3$, corrected")
-    ax.legend(loc="lower right", fontsize=6, markerscale=1.8)
+    ax.set_ylabel(r"$H_{\rm corr}(\Delta)$, $m=3$")
+    ax.legend(loc="lower right", fontsize=7.5, markerscale=1.8)
     style.panel_label(ax, "c")
     style.save(fig, "fig8_ogle_grid", ROOT / "figs")
     write_stats(df)
