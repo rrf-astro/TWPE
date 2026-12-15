@@ -130,16 +130,16 @@ def plot(df):
     for t in TYPES:
         c, mk = style.CLS[t]
         g = q[q.type == t].groupby("delta")
-        ax.plot(DELTAS, g.H.median(), color=c, marker=mk, ms=3.5, label=f"{t}, grid PE")
+        ax.plot(DELTAS, g.H.median(), color=c, marker=mk, ms=3.5, label=t)
         ax.fill_between(DELTAS, g.H.quantile(0.25), g.H.quantile(0.75), color=c, alpha=0.13, lw=0)
         ax.plot(DELTAS, g.H_null.median(), color=c, ls=":", lw=1)
-    ax.plot([], [], color=style.MUTED, ls=":", lw=1, label="shuffle null (same K)")
+    ax.plot([], [], color=style.MUTED, ls=":", lw=1, label="shuffle null")
     ax.set_xscale("log")
     ax.set_xticks([2, 5, 10, 20, 50]); ax.set_xticklabels(["2", "5", "10", "20", "50"]); ax.minorticks_off()
     ax.set_xlabel(r"scale $\Delta$ (d)")
     ax.set_ylabel(r"$H(\Delta)$, $m=3$ (med., IQR)")
     ax.set_ylim(0.42, 1.02)
-    ax.legend(loc="lower left", fontsize=7.5)
+    ax.legend(loc="lower center", fontsize=7.5, ncol=2, columnspacing=1.0)
     style.panel_label(ax, "b")
 
     ax = axes[2]

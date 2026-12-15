@@ -145,7 +145,7 @@ def plot(df):
     b.set_title(r"physical sampling (span)", loc="left", fontsize=8.5)
     b.text(3.0, -1.6, r"$|z|<2$: indistinguishable from noise", ha="right", fontsize=7.5,
            color=style.MUTED)
-    b.legend(loc="center right", bbox_to_anchor=(1.0, 0.62))
+    b.legend(loc="center right", bbox_to_anchor=(1.0, 0.60))
     style.panel_label(b, "b")
     style.save(fig, "fig2_dkl_null", ROOT / "figs")
 

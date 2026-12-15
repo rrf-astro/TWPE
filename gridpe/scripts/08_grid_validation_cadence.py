@@ -241,7 +241,8 @@ def plot(df, lags, curve):
     h = [plt.Line2D([], [], color=COL[s_], marker=MRK[s_], ls="-", ms=3.5) for s_ in show]
     h += [plt.Line2D([], [], color=style.MUTED, ls="-"),
           plt.Line2D([], [], color=style.MUTED, ls="--")]
-    axa3.legend(h, show + ["full (signal-indep.)", "detlim (signal-dep.)"], fontsize=7.5, ncol=2, loc="best")
+    axa3.set_ylim(top=axa3.get_ylim()[1] + 0.45 * (axa3.get_ylim()[1] - axa3.get_ylim()[0]))
+    axa3.legend(h, show + ["full (signal-indep.)", "detlim (signal-dep.)"], fontsize=7.5, ncol=2, loc="upper center")
 
     # (c) fixed-scale targets H*(Delta)
     for sig in show:
